@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #141414;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 0 4%;
+            height: 68px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 10%, transparent);
+            transition: background-color 0.4s;
+        }
+        
+        .navbar.scrolled {
+            background-color: #141414;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .logo {
+            color: #E50914;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            font-size: 14px;
+        }
+        
+        .nav-links li {
+            cursor: pointer;
+            transition: color 0.3s;
+            color: #e5e5e5;
+        }
+        
+        .nav-links li:hover {
+            color: #b3b3b3;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-icon {
+            cursor: pointer;
+            font-size: 20px;
+            color: white;
+            position: relative;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #E50914;
+            color: white;
+            font-size: 10px;
+            padding: 2px 5px;
+            border-radius: 50%;
+        }
+        
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .profile-img {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .profile-arrow {
+            font-size: 12px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            background-image: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.2) 70%, transparent 100%),
+                            linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.2) 50%, rgba(20,20,20,0.95) 90%, #141414 100%),
+                            url('car.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            display: flex;
+            align-items: center;
+            padding: 0 4%;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 650px;
+            z-index: 2;
+            margin-top: -50px;
+        }
+        
+        .movie-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            letter-spacing: 3px;
+            color: white;
+        }
+        
+        .top-badge {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .top10-box {
+            background: #E50914;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 45px;
+            width: 35px;
+        }
+        
+        .top10-box span:first-child {
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .top10-box span:last-child {
+            font-size: 22px;
+        }
+        
+        .ranking-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+        }
+        
+        .description {
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            color: #e5e5e5;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+            max-width: 550px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+        
+        .btn-play {
+            background-color: white;
+            color: black;
+        }
+        
+        .btn-play:hover {
+            background-color: rgba(255,255,255,0.8);
+        }
+        
+        .btn-info {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background-color: rgba(109, 109, 110, 0.5);
+        }
+        
+        /* Video Player Overlay */
+        .video-player {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 3000;
+        }
+        
+        .video-player.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .video-player video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .video-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            z-index: 3001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .video-close:hover {
+            background: rgba(0,0,0,0.9);
+        }
+        
+        /* Content Rows */
+        .content {
+            padding: 40px 4%;
+            position: relative;
+            z-index: 3;
+            background-color: #141414;
+        }
+        
+        .row {
+            margin-bottom: 50px;
+        }
+        
+        .row-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .row-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: #e5e5e5;
+        }
+        
+        .row-slider {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+        
+        .row-slider::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .movie-card {
+            flex: 0 0 auto;
+            width: 16%;
+            min-width: 240px;
+            aspect-ratio: 16/9;
+            background: #2f2f2f;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .movie-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        }
+        
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .card-date {
+            font-size: 12px;
+            color: #a3a3a3;
+        }
+        
+        /* Featured card with car photo */
+        .featured-card {
+            background-image: url('car.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Image-based cards */
+        .img-card {
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #181818;
+            max-width: 900px;
+            width: 100%;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            margin: auto;
+        }
+        
+        .modal-hero {
+            height: 480px;
+            background-image: linear-gradient(to bottom, transparent 0%, #181818 100%),
+                            linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 50%),
+                            url('car.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            background: #181818;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        .modal-body {
+            padding: 30px 40px;
+        }
+        
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 56px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            line-height: 0.9;
+        }
+        
+        .modal-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #a3a3a3;
+        }
+        
+        .modal-meta span:first-child {
+            color: #46d369;
+            font-weight: 600;
+        }
+        
+        .modal-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 4px 12px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        .modal-desc {
+            line-height: 1.6;
+            color: #d2d2d2;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-cast {
+            font-size: 14px;
+            color: #a3a3a3;
+            line-height: 1.8;
+        }
+        
+        .modal-cast strong {
+            color: #d2d2d2;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .movie-title { font-size: 48px; }
+            .movie-card { width: 50%; min-width: 160px; }
+            .nav-links { display: none; }
+            .hero { height: 70vh; min-height: 500px; }
+            .description { font-size: 15px; }
+            .hero-content { margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-left">
+            <div class="logo">NETFLIX</div>
+            <ul class="nav-links">
+                <li>Home</li>
+                <li>TV Shows</li>
+                <li>Movies</li>
+                <li>Games</li>
+                <li>New & Popular</li>
+                <li>My List</li>
+                <li>Browse by Languages</li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <span class="nav-icon">🔍</span>
+            <span class="nav-icon">
+                🔔
+                <span class="notification-badge">2</span>
+            </span>
+            <div class="profile">
+                <div class="profile-img">GF</div>
+                <span class="profile-arrow">▼</span>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Video Player Overlay -->
+    <div class="video-player" id="videoPlayer">
+        <button class="video-close" onclick="closeVideo()">
+            <span>←</span> Back to Browse
+        </button>
+        <video id="mainVideo" controls autoplay>
+            <source src="V1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1 class="movie-title">MY LOVELY<br>PRINCESS</h1>
+            
+            <div class="top-badge">
+                <div class="top10-box">
+                    <span>TOP</span>
+                    <span>10</span>
+                </div>
+                <span class="ranking-text">#2 in TV Shows Today</span>
+            </div>
+            
+            <p class="description">
+                A patient and calm cadet from Universiti Pertahanan Nasional Malaysia unexpectedly crosses paths with a fiery, hot-tempered student from Universiti Malaya. Their personalities constantly clash—discipline against emotion, patience against anger. Yet as time passes, their differences slowly draw them closer, proving that sometimes love grows strongest between two complete opposites.
+            </p>
+            
+            <div class="hero-buttons">
+                <button class="btn btn-play" onclick="playVideo()">
+                    <span>▶</span> Play
+                </button>
+                <button class="btn btn-info" onclick="openModal()">
+                    <span>ℹ</span> More Info
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Content Rows -->
+    <div class="content">
+        <!-- Featured Row - Our Love Story (6 episodes) -->
+        <div class="row">
+            <div class="row-header">
+                <h3 class="row-title">Our Love Story</h3>
+            </div>
+            <div class="row-slider">
+                <div class="movie-card featured-card" onclick="showMessage('Our fun road trip! 🚗💨')">
+                    <div class="card-content">
+                        <div class="card-title">The Journey Begins</div>
+                        <div class="card-date">Episode 1 - First Adventure</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G7.jpg');" onclick="showMessage('Library moments 📚❤️')">
+                    <div class="card-content">
+                        <div class="card-title">Study Date</div>
+                        <div class="card-date">Episode 2 - Where We Met</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G12.jpg');" onclick="showMessage('Every moment with you is special 💕')">
+                    <div class="card-content">
+                        <div class="card-title">Special Moments</div>
+                        <div class="card-date">Episode 3 - Growing Closer</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G3.jpg');" onclick="showMessage('Our future together 🔮')">
+                    <div class="card-content">
+                        <div class="card-title">Future Dreams</div>
+                        <div class="card-date">Episode 4 - Forever Us</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G15.jpg');" onclick="showMessage('Our favorite memories 💭')">
+                    <div class="card-content">
+                        <div class="card-title">Cherished Memories</div>
+                        <div class="card-date">Episode 5 - Best Moments</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G9.jpg');" onclick="showMessage('Together through everything 🌟')">
+                    <div class="card-content">
+                        <div class="card-title">Unbreakable Bond</div>
+                        <div class="card-date">Episode 6 - Stronger Together</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Continue Watching for You (6 episodes) -->
+        <div class="row">
+            <div class="row-header">
+                <h3 class="row-title">Continue Watching for You</h3>
+            </div>
+            <div class="row-slider">
+                <div class="movie-card img-card" style="background-image: url('G2.jpg');" onclick="showMessage('Our first meeting 🥰')">
+                    <div class="card-content">
+                        <div class="card-title">First Meeting</div>
+                        <div class="card-date">Episode 1</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G11.jpg');" onclick="showMessage('Getting to know you 💚')">
+                    <div class="card-content">
+                        <div class="card-title">Getting Closer</div>
+                        <div class="card-date">Episode 2</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G5.jpg');" onclick="showMessage('Falling in love 💘')">
+                    <div class="card-content">
+                        <div class="card-title">Falling in Love</div>
+                        <div class="card-date">Episode 3</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G14.jpg');" onclick="showMessage('Being yours 💍')">
+                    <div class="card-content">
+                        <div class="card-title">Together Forever</div>
+                        <div class="card-date">Episode 4</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G8.jpg');" onclick="showMessage('Our anniversary celebration 🎉')">
+                    <div class="card-content">
+                        <div class="card-title">Anniversary Special</div>
+                        <div class="card-date">Episode 5</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G16.jpg');" onclick="showMessage('Birthday surprise for you 🎂')">
+                    <div class="card-content">
+                        <div class="card-title">Birthday Surprise</div>
+                        <div class="card-date">Episode 6</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trending in Your Heart (6 movies) -->
+        <div class="row">
+            <div class="row-header">
+                <h3 class="row-title">Trending in Your Heart</h3>
+            </div>
+            <div class="row-slider">
+                <div class="movie-card img-card" style="background-image: url('G1.jpg');" onclick="showMessage('Your beautiful smile 😊')">
+                    <div class="card-content">
+                        <div class="card-title">Your Smile</div>
+                        <div class="card-date">#1 in Romance</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G6.jpg');" onclick="showMessage('Your kind heart 💖')">
+                    <div class="card-content">
+                        <div class="card-title">Your Kindness</div>
+                        <div class="card-date">#2 in Feel-Good</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G10.jpg');" onclick="showMessage('Your amazing laugh 🎵')">
+                    <div class="card-content">
+                        <div class="card-title">Your Laughter</div>
+                        <div class="card-date">#3 in Comedy</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G4.jpg');" onclick="showMessage('Your warm hugs 🤗')">
+                    <div class="card-content">
+                        <div class="card-title">Your Hugs</div>
+                        <div class="card-date">#4 in Comfort</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G13.jpg');" onclick="showMessage('Your sparkling eyes ✨')">
+                    <div class="card-content">
+                        <div class="card-title">Your Eyes</div>
+                        <div class="card-date">#5 in Romance</div>
+                    </div>
+                </div>
+                
+                <div class="movie-card img-card" style="background-image: url('G18.jpg');" onclick="showMessage('Your loving heart 💝')">
+                    <div class="card-content">
+                        <div class="card-title">Your Love</div>
+                        <div class="card-date">#6 in Top Picks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-hero">
+                <button class="modal-close" onclick="closeModal()">×</button>
+                <div>
+                    <h2 class="modal-title">MY LOVELY<br>PRINCESS</h2>
+                    <div class="modal-meta">
+                        <span>98% Match</span>
+                        <span>2024</span>
+                        <span>Romance</span>
+                        <span>1 Season</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-tags">
+                    <span class="tag">💖 Romantic</span>
+                    <span class="tag">😊 Feel-Good</span>
+                    <span class="tag">🎭 Drama</span>
+                    <span class="tag">✨ Bittersweet</span>
+                </div>
+                <p class="modal-desc">
+                    A patient and calm cadet from Universiti Pertahanan Nasional Malaysia unexpectedly crosses paths with a fiery, hot-tempered student from Universiti Malaya. Their personalities constantly clash—discipline against emotion, patience against anger. Yet as time passes, their differences slowly draw them closer, proving that sometimes love grows strongest between two complete opposites.
+                </p>
+                <div class="modal-cast">
+                    <strong>Cast:</strong> Irfan (The Patient Cadet), Alya (The Fiery Princess)<br>
+                    <strong>Genres:</strong> Romance, Drama, Coming of Age, True Love<br>
+                    <strong>This show is:</strong> Romantic, Emotional, Heartfelt, Inspiring
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Video Player Functions
+        function playVideo() {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const video = document.getElementById('mainVideo');
+            
+            videoPlayer.classList.add('active');
+            video.play();
+        }
+        
+        function closeVideo() {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const video = document.getElementById('mainVideo');
+            
+            video.pause();
+            video.currentTime = 0;
+            videoPlayer.classList.remove('active');
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Modal functions
+        function openModal() {
+            document.getElementById('modal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+        
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modal')) {
+                closeModal();
+            }
+        });
+        
+        // Show message toast
+        function showMessage(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 50px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #E50914;
+                color: white;
+                padding: 15px 30px;
+                border-radius: 4px;
+                font-size: 16px;
+                z-index: 3000;
+                animation: slideUp 0.3s;
+                font-weight: 500;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(20px)';
+                toast.style.transition = 'all 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeVideo();
+            }
+        });
+        
+        // Horizontal scroll with mouse wheel
+        document.querySelectorAll('.row-slider').forEach(slider => {
+            slider.addEventListener('wheel', (e) => {
+                if (e.deltaY !== 0) {
+                    e.preventDefault();
+                    slider.scrollLeft += e.deltaY;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
